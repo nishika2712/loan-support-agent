@@ -37,7 +37,7 @@ Each Apex action class serves two consumers:
 - **`@InvocableMethod`** — called by the Agentforce agent actions
 - **`@AuraEnabled`** — called directly by the `loanSupportChat` LWC
 
-One business-logic layer serves both the AI and the UI, so there is no duplicated query or formatting code.
+The agent and the UI share the same classes, with a separate method for each consumer.
 
 ## What's in the Repository
 
@@ -56,7 +56,7 @@ One business-logic layer serves both the AI and the UI, so there is no duplicate
 | Action | Apex class | Returns |
 | --- | --- | --- |
 | Get Loan Status | `LoanStatusAction` | Loan status, outstanding balance, next EMI due date and EMI amount for a loan number |
-| Get EMI Schedules | `EMIScheduleAction` | The next 3 upcoming pending EMI payments for a loan number |
+| Get EMI Schedules | `EMIScheduleAction` | The oldest 3 unpaid (pending or overdue) EMIs for a loan number |
 
 Topic and instruction details: see [docs/agent-config.md](docs/agent-config.md).
 
@@ -123,15 +123,10 @@ sf apex run test --code-coverage --result-format human --wait 10 --target-org lo
 
 ## Test Results
 
-Clean scratch org run: 4 tests pass.
+Clean scratch org run: 6 tests (re-run to confirm).
 
-- `LoanStatusActionTest` — loan found, loan not found
-- `EMIScheduleActionTest` — pending EMIs returned, no pending EMIs
-
-| Class | Coverage |
-| --- | --- |
-| `LoanStatusAction` | 96% |
-| `EMIScheduleAction` | 100% |
+- `LoanStatusActionTest` — loan found, loan not found, closed loan
+- `EMIScheduleActionTest` — unpaid and overdue EMIs returned, no unpaid EMIs
 
 ## What I Would Add in Production
 
@@ -145,6 +140,6 @@ Clean scratch org run: 4 tests pass.
 
 ## Author
 
-**Nishika Jain** — Salesforce Developer | Agentforce Specialist
+**Nishika Jain** — Salesforce Developer | Agentforce Developer
 
 [LinkedIn](https://www.linkedin.com/in/nishikajain09) · [GitHub](https://github.com/nishika2712)

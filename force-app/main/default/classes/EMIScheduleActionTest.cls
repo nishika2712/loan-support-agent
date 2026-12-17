@@ -33,7 +33,7 @@ private class EMIScheduleActionTest {
         Test.stopTest();
 
         System.assertEquals(1, results.size());
-        System.assert(results[0].response.contains('Upcoming EMI schedule for loan LN1001'));
+        System.assert(results[0].response.contains('Unpaid EMI schedule for loan LN1001'));
         System.assert(results[0].response.contains('Pending'));
     }
 
@@ -64,6 +64,24 @@ private class EMIScheduleActionTest {
         Test.stopTest();
 
         System.assertEquals(1, results.size());
-        System.assertEquals('No pending EMIs found for loan number LN2001. The loan may be fully paid or the loan number may be incorrect.',results[0].response);
+        System.assertEquals('No unpaid EMIs found for loan number LN2001. The loan may be fully paid or the loan number may be incorrect.',results[0].response);
+    }
+
+    @IsTest
+    static void testGetEmiSchedules_IncludesOverdue() {
+        Loan_Account__c loan = new Loan_Account__c(Loan_Number__c = 'LN3001');
+        insert loan;
+        insert new EMI_Schedule__c(
+            Loan_Account__c = loan.Id,
+            Due_Date__c = Date.today().addMonths(-1),
+            Amount__c = 5000,
+            Status__c = 'Overdue'
+        );
+        EMIScheduleAction.Request req = new EMIScheduleAction.Request();
+        req.loanNumber = 'LN3001';
+
+        List<EMIScheduleAction.Result> results = EMIScheduleAction.getEmiSchedules(new List<EMIScheduleAction.Request>{req});
+
+        System.assert(results[0].response.contains('Overdue'));
     }
 }

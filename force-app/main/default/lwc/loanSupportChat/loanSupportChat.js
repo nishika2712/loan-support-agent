@@ -87,7 +87,7 @@ export default class LoanSupportChat extends LightningElement {
                     this.parseEMIResponse(result);
                 } else {
                     this.hasError = true;
-                    this.errorMessage = 'No pending EMIs found for loan number ' + this.loanNumber;
+                    this.errorMessage = 'No unpaid EMIs found for loan number ' + this.loanNumber;
                 }
             })
             .catch(error => {
@@ -110,9 +110,11 @@ export default class LoanSupportChat extends LightningElement {
             { label: 'EMI Amount', value: '₹' + loan.EMI_Amount__c, size: 'slds-size_1-of-2' },
             { 
                 label: 'Next Due Date', 
-                value: new Date(loan.Next_Due_Date__c).toLocaleDateString('en-IN', { 
+                value: loan.Next_Due_Date__c && loan.Status__c !== 'Closed'
+                    ? new Date(loan.Next_Due_Date__c).toLocaleDateString('en-IN', { 
                     day: '2-digit', month: 'short', year: 'numeric' 
-                }), 
+                })
+                    : 'Not applicable', 
                 size: 'slds-size_1-of-1' 
             }
         ];

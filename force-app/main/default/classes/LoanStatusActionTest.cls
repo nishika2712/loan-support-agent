@@ -46,4 +46,20 @@ private class LoanStatusActionTest {
         System.assertEquals(1, results.size());
         System.assertEquals('No loan found with number INVALID123',results[0].response);
     }
+
+    @isTest
+    static void testGetLoanStatus_ClosedLoan() {
+        insert new Loan_Account__c(
+            Loan_Number__c = 'LN3002',
+            Outstanding_Balance__c = 0,
+            Status__c = 'Closed'
+        );
+        LoanStatusAction.Request req = new LoanStatusAction.Request();
+        req.loanNumber = 'LN3002';
+
+        List<LoanStatusAction.Result> results = LoanStatusAction.getLoanStatus(new List<LoanStatusAction.Request>{req});
+
+        System.assert(results[0].response.contains('Closed'));
+        System.assert(!results[0].response.contains('Next EMI'));
+    }
 }

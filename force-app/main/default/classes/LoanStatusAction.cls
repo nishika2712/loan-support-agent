@@ -17,9 +17,11 @@ public class LoanStatusAction {
                 Loan_Account__c loan = loans[0];
                 res.response = 'Loan ' + loan.Loan_Number__c + 
                     ' is currently ' + loan.Status__c + 
-                    '. Outstanding balance: ₹' + loan.Outstanding_Balance__c + 
-                    '. Next EMI of ₹' + loan.EMI_Amount__c + 
-                    ' is due on ' + loan.Next_Due_Date__c.format();
+                    '. Outstanding balance: ₹' + loan.Outstanding_Balance__c;
+                if (loan.Status__c != 'Closed' && loan.Next_Due_Date__c != null) {
+                    res.response += '. Next EMI of ₹' + loan.EMI_Amount__c + 
+                        ' is due on ' + loan.Next_Due_Date__c.format();
+                }
             } else {
                 res.response = 'No loan found with number ' + req.loanNumber;
             }
