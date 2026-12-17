@@ -123,7 +123,7 @@ sf apex run test --code-coverage --result-format human --wait 10 --target-org lo
 
 ## Test Results
 
-Clean scratch org run: 6 tests (re-run to confirm).
+All 6 Apex tests pass.
 
 - `LoanStatusActionTest` — loan found, loan not found, closed loan
 - `EMIScheduleActionTest` — unpaid and overdue EMIs returned, no unpaid EMIs
