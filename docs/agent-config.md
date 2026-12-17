@@ -19,13 +19,13 @@ The agent's topics and actions are stored as metadata in this repository (`bots/
   7. Ask whether there is anything else to help with.
 
 ### 2. EMI Schedule Inquiry
-- **When it applies:** customer asks about upcoming EMI payments, payment schedule, due dates or pending instalments.
-- **Action:** Get EMI Schedules → `EMIScheduleAction` (Apex), which returns the next 3 pending EMIs.
+- **When it applies:** customer asks about upcoming EMI payments, payment schedule, due dates or unpaid instalments.
+- **Action:** Get EMI Schedules → `EMIScheduleAction` (Apex), which returns the oldest 3 unpaid EMIs.
 - **Behaviour:**
   1. Ask for the loan number.
   2. Call Get EMI Schedules.
-  3. Present each pending EMI with its due date and amount.
-  4. No pending EMIs: tell the customer the loan may be fully paid or closed.
+  3. Present each unpaid EMI with its due date and amount.
+  4. No unpaid EMIs: tell the customer the loan may be fully paid or closed.
   5. Overdue EMIs: respond with empathy and suggest contacting the loan officer.
   6. Ask whether there is anything else to help with.
 
@@ -39,7 +39,7 @@ The agent's topics and actions are stored as metadata in this repository (`bots/
 | Action | Target | Inputs | Outputs |
 | --- | --- | --- | --- |
 | Get Loan Status | Apex `LoanStatusAction` | Loan number | Status, outstanding balance, EMI amount, next due date |
-| Get EMI Schedules | Apex `EMIScheduleAction` | Loan number | Next 3 pending EMIs (due date, amount, status) |
+| Get EMI Schedules | Apex `EMIScheduleAction` | Loan number | Oldest 3 unpaid EMIs (due date, amount, status) |
 
 The same Apex classes also serve the `loanSupportChat` LWC through `@AuraEnabled`.
 

@@ -92,7 +92,7 @@
     <localTopics>
         <fullName>EMI_Schedule_Inquiry_16jg8000000RtTS</fullName>
         <canEscalate>false</canEscalate>
-        <description>Use this topic when a customer asks about upcoming EMI payments, payment schedule, due dates, or pending instalments.</description>
+        <description>Use this topic when a customer asks about upcoming EMI payments, payment schedule, due dates, or unpaid instalments.</description>
         <developerName>EMI_Schedule_Inquiry_16jg8000000RtTS</developerName>
         <genAiPluginInstructions>
             <description>Ask the customer for their loan number in the format LN-001.</description>
@@ -109,14 +109,14 @@
             <sortOrder>2</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>Present the upcoming pending EMIs clearly showing the due date and amount for each instalment.</description>
+            <description>Present the unpaid EMIs clearly showing the due date and amount for each instalment.</description>
             <developerName>instruction_3</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 3</masterLabel>
             <sortOrder>3</sortOrder>
         </genAiPluginInstructions>
         <genAiPluginInstructions>
-            <description>If no pending EMIs are found, inform the customer that their loan may be fully paid or closed.</description>
+            <description>If no unpaid EMIs are found, inform the customer that their loan may be fully paid or closed.</description>
             <developerName>instruction_4</developerName>
             <language xsi:nil="true"/>
             <masterLabel>Instruction 4</masterLabel>
@@ -142,7 +142,7 @@
         </localActionLinks>
         <localActions>
             <fullName>Get_EMI_Schedules_179g8000000oujl</fullName>
-            <description>Retrieves the next 3 upcoming pending EMI payments for a customer based on their loan number.</description>
+            <description>Retrieves the oldest 3 unpaid EMI payments for a customer based on their loan number.</description>
             <developerName>Get_EMI_Schedules_179g8000000oujl</developerName>
             <invocationTarget>EMIScheduleAction</invocationTarget>
             <invocationTargetType>apex</invocationTargetType>
@@ -156,7 +156,7 @@
         <localDeveloperName>EMI_Schedule_Inquiry</localDeveloperName>
         <masterLabel>EMI Schedule Inquiry</masterLabel>
         <pluginType>Topic</pluginType>
-        <scope>Handle all queries related to EMI payment schedules. Always ask for the loan number in format LN-001 before proceeding. Call the Get EMI Schedule action to retrieve upcoming pending EMIs.</scope>
+        <scope>Handle all queries related to EMI payment schedules. Always ask for the loan number in format LN-001 before proceeding. Call the Get EMI Schedule action to retrieve unpaid EMIs.</scope>
     </localTopics>
     <localTopics>
         <fullName>General_Loan_FAQ_16jg8000000RtTS</fullName>
@@ -167,7 +167,7 @@
         <localDeveloperName>General_Loan_FAQ</localDeveloperName>
         <masterLabel>General Loan FAQ</masterLabel>
         <pluginType>Topic</pluginType>
-        <scope>Answer general loan servicing questions without calling any external action. If a customer mentions a missed EMI, respond with empathy and advise them to contact their loan officer. If asked about loan closure, confirm the loan is closed and no further EMIs are due. Keep responses professional and concise.</scope>
+        <scope>Answer general loan servicing questions without calling any external action. If a customer mentions a missed EMI, respond with empathy and advise them to contact their loan officer. If asked about loan closure, explain the process in general terms. Never state that a loan is closed; send account-specific questions to the Loan Status Inquiry topic. Keep responses professional and concise.</scope>
     </localTopics>
     <masterLabel>Loan Support Agent</masterLabel>
     <plannerActions>
